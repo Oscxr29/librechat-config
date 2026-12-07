@@ -1,0 +1,43 @@
+version: 1.2.1
+cache: true
+
+memory:
+  disabled: false
+  personalize: true
+  messageWindowSize: 5
+  agent:
+    provider: "google"
+    model: "gemini-2.5-flash"
+
+endpoints:
+  custom:
+    - name: "Groq"
+      apiKey: "${GROQ_API_KEY}"
+      baseURL: "https://api.groq.com/openai/v1"
+      models:
+        default:
+          - "llama-3.3-70b-versatile"
+          - "llama-3.1-8b-instant"
+        fetch: true
+      titleConvo: true
+      titleModel: "llama-3.1-8b-instant"
+      modelDisplayLabel: "Groq"
+
+    - name: "OpenRouter"
+      apiKey: "${OPENROUTER_KEY}"
+      baseURL: "https://openrouter.ai/api/v1"
+      headers:
+        HTTP-Referer: "https://github.com/Oscxr29"
+        X-Title: "LibreChat"
+      models:
+        default:
+          - "meta-llama/llama-3.3-70b-instruct:free"
+          - "deepseek/deepseek-r1:free"
+          - "qwen/qwen-2.5-coder-32b-instruct:free"
+          - "google/gemini-2.0-flash-exp:free"
+        fetch: false
+      titleConvo: true
+      titleModel: "meta-llama/llama-3.3-70b-instruct:free"
+      dropParams:
+        - "stop"
+      modelDisplayLabel: "OpenRouter"
